@@ -16,7 +16,7 @@ pub mod solana_sandbox_counter {
 
     pub fn increment(ctx: Context<Increment>) -> Result<()> {
         let counter = &mut ctx.accounts.counter;
-        counter.count += 1;
+        counter.count = counter.count.checked_add(1).ok_or("overflow/underflow em counter.count")?;
         msg!("Counter incremented to: {}", counter.count);
         Ok(())
     }
